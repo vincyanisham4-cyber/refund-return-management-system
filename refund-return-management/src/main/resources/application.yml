@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: refund-return-management
+  datasource:
+    url: jdbc:h2:mem:refunddb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    defer-datasource-initialization: true
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+app:
+  return-policy:
+    window-days: 30
+    damaged-restocking-fee-rate: 0.15
+
+# --- To use PostgreSQL instead of H2, replace the datasource block above with:
+# spring:
+#   datasource:
+#     url: jdbc:postgresql://localhost:5432/refunddb
+#     username: postgres
+#     password: postgres
+#   jpa:
+#     hibernate:
+#       ddl-auto: validate
+#     database-platform: org.hibernate.dialect.PostgreSQLDialect
